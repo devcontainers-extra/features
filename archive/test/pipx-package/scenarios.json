@@ -37,5 +37,41 @@
                 "injections": "ansible"
             }
         }
+    },
+    "install_black_with_python_feature_latest": {
+        "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+        "features": {
+            "ghcr.io/devcontainers/features/python:1": {
+                "version": "latest"
+            },
+            "pipx-package": {
+                "version": "latest",
+                "package": "black",
+                "injections": "tqdm pylint"
+            }
+        }
+    },
+    "install_black_python_feature_explicit_interpreter": {
+        "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+        "features": {
+            "ghcr.io/devcontainers/features/python:1": {
+                "version": "latest",
+                "installTools": false
+            },
+            "pipx-package": {
+                "version": "latest",
+                "package": "black",
+                "interpreter": "/usr/local/python/current/bin/python3"
+            }
+        }
+    },
+    "install_black_nonroot_fresh_pipx": {
+        "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+        "features": {
+            "pipx-package": {
+                "version": "latest",
+                "package": "black"
+            }
+        }
     }
 }
