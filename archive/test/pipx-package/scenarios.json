@@ -10,7 +10,7 @@
         }
     },
     "install_black": {
-        "image": "debian:bullseye",
+        "image": "debian:bookworm",
         "features": {
             "pipx-package": {
                 "version": "latest",
@@ -20,25 +20,11 @@
         }
     },
     "install_precommit": {
-        "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bullseye",
+        "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
         "features": {
             "pipx-package": {
                 "version": "latest",
                 "package": "pre-commit"
-            }
-        }
-    },
-    "install_black_custom_interpreter": {
-        "image": "debian:bullseye",
-        "features": {
-            "ghcr.io/devcontainers/features/python:1": {
-                "version": "3.8.10"
-            },
-            "pipx-package": {
-                "interpreter": "/usr/local/python/3.8.10/bin/python3",
-                "version": "latest",
-                "package": "black",
-                "injections": "tqdm pylint"
             }
         }
     },
