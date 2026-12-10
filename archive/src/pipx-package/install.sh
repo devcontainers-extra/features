@@ -98,10 +98,11 @@ install_via_pipx() {
 			groupadd -r pipx
 		fi
 		usermod -a -G pipx "${_REMOTE_USER}"
-		umask 0002
+		umask 0022
 		mkdir -p "${PIPX_BIN_DIR}"
-		chown -R "${_REMOTE_USER}:pipx" "${PIPX_HOME}"
-		chmod -R g+r+w "${PIPX_HOME}"
+		# Keep the home owned by root while pipx runs so pipx's directory trust check pass
+		chown -R "root:pipx" "${PIPX_HOME}"
+		chmod -R go+r-w "${PIPX_HOME}"
 		find "${PIPX_HOME}" -type d -print0 | xargs -0 -n 1 chmod g+s
 
 		$_interpreter -m pip install --disable-pip-version-check --no-cache-dir --user pipx 2>&1
@@ -153,12 +154,16 @@ install_via_pipx() {
 		echo "$pipx_installation" >$tmp_requirements_file
 
 		for ((i = 0; i < ${injections_array_length}; i++)); do
-			${pipx_bin} inject --pip-args "--no-cache-dir --force-reinstall -r ${tmp_requirements_file}" -f "$PACKAGE" "${injections_array[$i]}"
+			${pipx_bin} inject --pip-args "--no-cache-dir -r ${tmp_requirements_file}" -f "$PACKAGE" "${injections_array[$i]}"
 		done
 
 		# cleaning pipx to save disk space
 		rm -rf $PYTHONUSERBASE
 	fi
+
+	# Transfer ownership to user after install (matching Python feature pattern)
+	chmod -R go+r-w "${PIPX_HOME}"
+	chown -R "${_REMOTE_USER}:pipx" "${PIPX_HOME}"
 }
 
 install_via_pipx "$INTERPRETER" "$PACKAGE" "$VERSION" "$INJECTIONS" "$INCLUDEDEPS"
