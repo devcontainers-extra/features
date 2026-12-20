@@ -1,0 +1,19 @@
+{
+    "id": "junie-cli",
+    "version": "1.0.0",
+    "name": "Junie CLI",
+    "documentationURL": "http://github.com/devcontainers-extra/features/tree/main/src/junie-cli",
+    "description": "Junie CLI is an agentic coding tool by JetBrains that provides an interactive terminal interface for developers to review, write, and modify code.",
+    "options": {
+        "version": {
+            "default": "latest",
+            "description": "Select the version to install (e.g. 'latest', 'eap', or a specific version like '888.26').",
+            "proposals": [
+                "latest",
+                "eap"
+            ],
+            "type": "string"
+        }
+    },
+    "installsAfter": []
+}
